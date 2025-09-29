@@ -37,7 +37,7 @@ export default function Edit() {
 
   async function handlePress() {
     if (dateData && visit) {
-      await updateVisit({
+      await updateVisit(fId, {
         ...visit,
         date: dateData,
       });
