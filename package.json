@@ -7,7 +7,10 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "gen-types": "supabase gen types typescript --project-id yqqkwwnavevrxroumify > app/lib/database.types.ts"
+    "gen-types": "supabase gen types typescript --project-id yqqkwwnavevrxroumify > app/lib/database.types.ts",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
   },
   "dependencies": {
     "@expo/html-elements": "^0.10.1",
@@ -47,7 +50,10 @@
     "@babel/core": "^7.26.0",
     "@react-native-community/cli": "^20.0.2",
     "@react-native-community/eslint-config": "^3.2.0",
+    "@testing-library/jest-native": "^5.4.3",
+    "@testing-library/react-native": "^13.3.3",
     "@types/expo__vector-icons": "^9.0.1",
+    "@types/jest": "^30.0.0",
     "@types/react": "^19.0.0",
     "@typescript-eslint/eslint-plugin": "^8.18.2",
     "@typescript-eslint/parser": "^8.44.1",
@@ -57,8 +63,10 @@
     "eslint-plugin-jest": "^29.0.1",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-native": "^5.0.0",
+    "jest": "^30.2.0",
     "metro-config": "^0.80.8",
     "prettier": "^3.4.2",
+    "react-test-renderer": "^19.1.0",
     "typescript": "~5.3.3"
   },
   "private": true
