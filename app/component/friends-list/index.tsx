@@ -33,6 +33,7 @@ export function FriendsList({ frequency }: FriendsListProp) {
       <View style={styles.container}>
         <FlatList
           data={filteredFriends}
+          keyExtractor={(friend) => friend.id.toString()}
           renderItem={(friend) => {
             return (
               <FriendRow

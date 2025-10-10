@@ -25,6 +25,7 @@ export default function Visits() {
         />
         <FlatList
           data={visits}
+          keyExtractor={(visit) => visit.id.toString()}
           renderItem={(visit) => <VisitRow visit={visit.item} />}
         />
       </View>

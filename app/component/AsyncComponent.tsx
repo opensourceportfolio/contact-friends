@@ -27,19 +27,19 @@ function readError(value: unknown) {
 export function AsyncComponent(props: AsyncPageProps) {
   const [actionError, setActionError] = useState<Error>();
   const [actionLoading, setActionLoading] = useState<boolean>();
-  const { action } = "action" in props ? props : {};
-  const { loading, error } = "action" in props ? {} : props;
+  const { action } = "action" in props ? props : { action: undefined };
+  const { loading, error } = "action" in props ? { loading: undefined, error: undefined } : props;
   const { children } = props;
 
   useEffect(() => {
     if (action) {
       setActionLoading(true);
       action
-        .then((res) => {
+        .then((res: unknown) => {
           setActionError(readError(res));
         })
-        .catch((err) => {
-          setActionError(err);
+        .catch((err: unknown) => {
+          setActionError(err instanceof Error ? err : new Error(String(err)));
         })
         .finally(() => {
           setActionLoading(false);

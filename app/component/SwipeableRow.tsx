@@ -1,5 +1,5 @@
 import { ListItem } from "@rneui/themed";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { DeleteButton } from "./DeleteButton";
 import { UpdateButton } from "./UpdateButton";
 
@@ -29,7 +29,7 @@ export function SwipeableRow({
       }
       onPress={onPress}
     >
-      {children}
+      <Fragment key="content">{children}</Fragment>
     </ListItem.Swipeable>
   );
 }

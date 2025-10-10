@@ -10,7 +10,11 @@ export type Params = {
   email: string;
 };
 
-const redirectTo = makeRedirectUri({});
+const redirectTo = __DEV__
+  ? "exp://192.168.0.9:8081/--/auth"  // Explicit Expo development URL
+  : makeRedirectUri({
+      scheme: "com.leontager.contact-friends",
+    });
 
 export default function Confirm() {
   const { email } = useLocalSearchParams<Params>();

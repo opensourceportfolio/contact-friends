@@ -6,17 +6,15 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { supabase } from "../lib/supabase";
-import type { Params } from "./confirm";
 import { useContactFriendsStore } from "../store";
 
 export default function Auth() {
   const [error, setError] = useState<string>();
   const [email, setEmail] = useState("");
-  const friends = useContactFriendsStore((s) => s.friends);
   const setUser = useContactFriendsStore((s) => s.setUser);
 
   const sendMagicLink = async (email: string) => {
-    router.navigate<Params>({ pathname: "/Auth/confirm", params: { email } });
+    router.navigate({ pathname: "/Auth/confirm", params: { email } });
   };
 
   const createSessionFromUrl = async (url: string) => {

@@ -1,7 +1,4 @@
-import FontAwesome from "@expo/vector-icons/FontAwesome";
-import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import Fontisto from "@expo/vector-icons/Fontisto";
+import { FontAwesome, FontAwesome6, MaterialIcons, Fontisto } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { useAuth } from "../../../../hook/useAuth";
 import React from "react";

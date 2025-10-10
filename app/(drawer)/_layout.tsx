@@ -1,38 +1,23 @@
-import { Icon } from "@rneui/themed";
-import { Link } from "expo-router";
-import Drawer from "expo-router/drawer";
+import { Stack } from "expo-router";
 import { AuthProvider } from "../context/Auth";
 
 export default function DrawerLayout() {
   return (
     <AuthProvider>
-      <Drawer>
-        <Drawer.Screen
+      <Stack>
+        <Stack.Screen
           name="screen/main"
           options={{
-            unmountOnBlur: true,
-            drawerLabel: "Friends",
-            title: "Friends",
-            headerRight: () => (
-              <Link
-                href="/screen/main/friend/edit"
-                style={{ paddingRight: 20 }}
-              >
-                <Icon name="account-plus" type="material-community" />
-              </Link>
-            ),
+            headerShown: false,
           }}
         />
-        <Drawer.Screen
+        <Stack.Screen
           name="screen/profile"
           options={{
-            unmountOnBlur: true,
-            drawerLabel: "Profile",
             title: "Profile",
-
           }}
         />
-      </Drawer>
+      </Stack>
     </AuthProvider>
   );
 }

@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm outdated)",
+      "Bash(npm update:*)",
+      "Bash(npm audit:*)",
+      "Bash(npm run start:*)",
+      "Bash(npm install:*)",
+      "Bash(npx expo start:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx eslint:*)",
+      "Bash(node --version)",
+      "Bash(npm --version)",
+      "Bash(curl:*)",
+      "Bash(npx expo:*)",
+      "Bash(pkill:*)",
+      "Bash(npm outdated:*)",
+      "Bash(npm run ios:*)",
+      "Bash(cat:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(npx expo-doctor:*)",
+      "Bash(npm start)",
+      "Bash(npm start:*)",
+      "Bash(kill:*)",
+      "Bash(xcrun simctl shutdown:*)",
+      "Bash(xcrun simctl erase:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
