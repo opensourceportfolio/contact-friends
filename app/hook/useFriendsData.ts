@@ -29,7 +29,7 @@ export function useFriendsData() {
         setLoading(false);
       });
     }
-  }, [friends, setFriends]);
+  }, [friends, setFriends, log]);
 
   return { loading, friends, error, setFriends, addFriend, removeFriend };
 }

@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { FlatList, StyleSheet, View } from "react-native";
+import { useCallback, useMemo, useState } from "react";
+import { FlatList } from "react-native";
 import { useFriendsData } from "../../hook/useFriendsData";
 import { lastSeen } from "../../model/frequency";
 import type { Frequency, FriendWithVisit } from "../../type/model";
@@ -12,51 +12,35 @@ type FriendsListProp = {
 
 export function FriendsList({ frequency }: FriendsListProp) {
   const { loading, friends, error } = useFriendsData();
-  const [selectedFriend, setSelectedFriend] = useState<FriendWithVisit>();
+  const [selectedFriendId, setSelectedFriendId] = useState<number>();
 
-  const filteredFriends = friends?.filter((f) => {
-    return frequency
-      ? f.frequency === frequency
-      : lastSeen(f) > Number.parseInt(f.frequency);
-  });
+  const filteredFriends = useMemo(() => {
+    return friends?.filter((f) => {
+      return frequency
+        ? f.frequency === frequency
+        : lastSeen(f) > Number.parseInt(f.frequency);
+    });
+  }, [friends, frequency]);
 
-  function handleOnSelect(friend: FriendWithVisit) {
-    if (friend === selectedFriend) {
-      setSelectedFriend(undefined);
-    } else {
-      setSelectedFriend(friend);
-    }
-  }
+  const handleOnSelect = useCallback((friend: FriendWithVisit) => {
+    setSelectedFriendId((prev) => (prev === friend.id ? undefined : friend.id));
+  }, []);
 
   return (
     <AsyncComponent error={error} loading={loading || filteredFriends == null}>
-      <View style={styles.container}>
-        <FlatList
-          data={filteredFriends}
-          keyExtractor={(friend) => friend.id.toString()}
-          renderItem={(friend) => {
-            return (
-              <FriendRow
-                friend={friend.item}
-                onSelect={handleOnSelect}
-                isSelected={selectedFriend === friend.item}
-              />
-            );
-          }}
-        />
-      </View>
+      <FlatList
+        data={filteredFriends}
+        keyExtractor={(friend) => friend.id.toString()}
+        renderItem={(friend) => {
+          return (
+            <FriendRow
+              friend={friend.item}
+              onSelect={handleOnSelect}
+              isSelected={selectedFriendId === friend.item.id}
+            />
+          );
+        }}
+      />
     </AsyncComponent>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {},
-  verticallySpaced: {
-    paddingTop: 4,
-    paddingBottom: 4,
-    alignSelf: "stretch",
-  },
-  mt20: {
-    marginTop: 20,
-  },
-});

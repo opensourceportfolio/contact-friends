@@ -66,12 +66,10 @@ export const createFriendsSlice: StateCreator<State, [], [], FriendsSlice> = (
 
   async updateFriend(friend: FriendWithVisit){
     const { user } = get();
-    
+
     if (user == null) {
       return Promise.reject("Not authenticated");
     }
-
-    const oldFriend = this.friends?.find(f => f.id === friend.id)
 
     const response = await supabase
       .from("friends")

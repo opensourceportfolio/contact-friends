@@ -4,6 +4,7 @@ import * as ImagePicker from "expo-image-picker";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import React, { useState } from "react";
 import { Dimensions, StyleSheet, View } from "react-native";
+import Toast from "react-native-toast-message";
 import { frequencyOptions, frequencyValues } from "../../../../model/frequency";
 import { useContactFriendsStore } from "../../../../store";
 
@@ -22,7 +23,7 @@ export default function Edit() {
   const isNewFriend = friend == null;
 
   const initialSelectedIndex = Math.max(
-    frequencyOptions.findIndex((f) => friend?.frequency),
+    frequencyOptions.findIndex((f) => f === friend?.frequency),
     0
   );
 
@@ -33,10 +34,10 @@ export default function Edit() {
 
   const pickImage = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      mediaTypes: ["images"],
       allowsEditing: true,
       aspect: [1, 1],
-      quality: 0,
+      quality: 0.8,
       base64: true,
     });
 
@@ -46,7 +47,7 @@ export default function Edit() {
 
     const resizedImage = await ImageManipulator.manipulateAsync(
       result.assets[0].uri,
-      [{ resize: { width: 400, height: 300 } }],
+      [{ resize: { width: 400 } }],
       { compress: 0.7, format: ImageManipulator.SaveFormat.JPEG, base64: true }
     );
 
@@ -54,6 +55,15 @@ export default function Edit() {
   };
 
   const handleSave = async () => {
+    if (!name.trim()) {
+      Toast.show({
+        type: "error",
+        text1: "Name is required",
+        text2: "Please enter a friend's name",
+      });
+      return;
+    }
+
     setLoading(true);
     const frequency = frequencyOptions[selectedFrequency];
 
@@ -66,15 +76,29 @@ export default function Edit() {
           avatar,
           latest_date: friend.latest_date,
         });
+        Toast.show({
+          type: "success",
+          text1: "Friend updated",
+          text2: `${name} has been updated`,
+        });
       } else {
         await addFriend({ name, frequency, avatar });
+        Toast.show({
+          type: "success",
+          text1: "Friend added",
+          text2: `${name} has been added to your friends`,
+        });
       }
+      router.back();
     } catch (e) {
-      setLoading(false);
       log({ e });
+      Toast.show({
+        type: "error",
+        text1: "Failed to save friend",
+        text2: e instanceof Error ? e.message : "An error occurred",
+      });
     } finally {
       setLoading(false);
-      router.navigate("/screen/main/list30");
     }
   };
 
@@ -82,7 +106,7 @@ export default function Edit() {
     <View style={styles.layout}>
       <Stack.Screen
         options={{
-          title: isNewFriend ? "Edit friend" : "Add new friend",
+          title: isNewFriend ? "Add new friend" : "Edit friend",
           headerShown: true,
         }}
       />

@@ -79,7 +79,7 @@ export const createVisitsSlice: StateCreator<State, [], [], VisitsSlice> = (
         .eq("id", visitId);
 
       if (response.error) {
-        console.log(response);
+        get().log({ op: "removeVisit", response });
         return Promise.reject(response.error);
       }
 

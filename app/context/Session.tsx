@@ -69,6 +69,8 @@ export function SessionProvider({ children }: SessionProviderProps) {
     return () => {
       listener.subscription.unsubscribe();
     };
+    // setUser and log are stable from Zustand, no need to include
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

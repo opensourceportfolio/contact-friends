@@ -23,14 +23,15 @@ export function useVisitsData(friendId: number) {
     if (visits == null) {
       setVisits(friendId, []);
       setLoading(true);
-      console.log("useVisitsData", {friendId})
       visitsQuery(friendId).then(({ data, error }) => {
         setLoading(false);
         setVisits(friendId, data ?? []);
         setError(error ?? undefined);
       });
     }
-  }, [visits, friendId, setVisits]);
+    // setVisits is stable from Zustand, no need to include
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visits, friendId]);
 
   return { loading, visits, error, setVisits, addVisit, removeVisit };
 }
