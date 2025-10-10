@@ -29,8 +29,9 @@ export function FriendRow({ friend, isSelected, onSelect }: FriendRowProps) {
     removeFriend(friend.id);
   };
 
-  const handleRecordVisit = () => {
-    addVisit(new Date(), friend);
+  const handleRecordVisit = async () => {
+    await addVisit(new Date(), friend);
+    onSelect(friend); // Deselect the friend after recording
   };
 
   return (
@@ -42,6 +43,7 @@ export function FriendRow({ friend, isSelected, onSelect }: FriendRowProps) {
       }}
     >
       <Avatar
+        key="avatar"
         rounded
         source={
           avatar
@@ -61,7 +63,7 @@ export function FriendRow({ friend, isSelected, onSelect }: FriendRowProps) {
         }
         containerStyle={{ backgroundColor: "#c2c2c2" }}
       />
-      <ListItem.Content>
+      <ListItem.Content key="content" style={{ marginLeft: 15 }}>
         <ListItem.Title>{friend.name}</ListItem.Title>
         <ListItem.Subtitle>
           <LastSeenMessage friend={friend} />
@@ -72,7 +74,7 @@ export function FriendRow({ friend, isSelected, onSelect }: FriendRowProps) {
           </View>
         )}
       </ListItem.Content>
-      <Link href={`/screen/main/friend/${friend.id}`}>
+      <Link key="link" href={`/screen/main/friend/${friend.id}`}>
         <Icon name="chevron-right" />
       </Link>
     </SwipeableRow>

@@ -1,5 +1,3 @@
-import { Icon } from "@rneui/themed";
-import { Link } from "expo-router";
 import { Stack } from "expo-router";
 import { AuthProvider } from "../context/Auth";
 
@@ -10,15 +8,7 @@ export default function DrawerLayout() {
         <Stack.Screen
           name="screen/main"
           options={{
-            title: "Friends",
-            headerRight: () => (
-              <Link
-                href="/screen/main/friend/edit"
-                style={{ paddingRight: 20 }}
-              >
-                <Icon name="account-plus" type="material-community" />
-              </Link>
-            ),
+            headerShown: false,
           }}
         />
         <Stack.Screen
